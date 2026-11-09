@@ -4,29 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>拾光好車 NextDrive | 小資透明二手車選品所</title>
-  <meta name="description" content="零話術、全透明 20~40 萬小資代步好車選品所。100% 透明車況報告，拒絕強推話術，白紙黑字退車保證。">
-  <meta property="og:title" content="拾光好車 NextDrive">
-  <meta property="og:description" content="讓每輛好車，陪伴你的下一段旅程。零話術、全透明小資代步好車選品所。">
+  <meta name="description" content="專注 20~40 萬小資代步二手好車。100% 透明車況報告、拒絕話術、履約退車保證，給首購族最安心的買車體驗。">
+  <meta property="og:title" content="拾光好車 NextDrive | 小資透明二手車選品所">
+  <meta property="og:description" content="讓每輛好車，陪伴你的下一段旅程。零話術、全透明的小資代步車選品所。">
   <meta property="og:type" content="website">
+
+  <!-- 字體與圖標 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <style>
     :root {
       --primary: #1e3a8a;
-      --primary-light: #3b82f6;
-      --primary-dark: #172554;
+      --primary-light: #2563eb;
+      --primary-dark: #0f172a;
       --accent: #f59e0b;
-      --accent-light: #fbbf24;
+      --accent-hover: #d97706;
       --dark: #0f172a;
       --light: #f8fafc;
-      --gray: #64748b;
-      --gray-light: #94a3b8;
       --card-bg: #ffffff;
+      --gray: #64748b;
+      --gray-light: #e2e8f0;
       --border: #e2e8f0;
       --success: #10b981;
-      --danger: #dc2626;
+      --danger: #ef4444;
+      --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+      --shadow-md: 0 6px 18px rgba(0,0,0,0.08);
+      --shadow-lg: 0 12px 28px rgba(0,0,0,0.12);
+      --radius: 12px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
@@ -34,147 +43,813 @@
       background-color: var(--light);
       color: var(--dark);
       line-height: 1.7;
-      padding-top: 60px;
     }
-    /* === Navbar === */
+
+    /* === 頂部導覽列 === */
     .navbar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       background: rgba(15, 23, 42, 0.95);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       color: white;
-      padding: 14px 24px;
+      padding: 14px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       z-index: 1000;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s;
     }
-    .navbar .logo {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       color: white;
       text-decoration: none;
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
     }
-    .navbar .logo span {
-      color: var(--accent);
-    }
+    .logo i { color: var(--accent); font-size: 1.4rem; }
+    .logo span { color: var(--accent); }
     .nav-links {
       display: flex;
-      gap: 20px;
+      gap: 24px;
       list-style: none;
+      align-items: center;
     }
     .nav-links a {
       color: #cbd5e1;
       text-decoration: none;
       font-size: 0.95rem;
+      font-weight: 500;
       transition: color 0.2s;
     }
-    .nav-links a:hover {
-      color: white;
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent);
+      color: var(--dark) !important;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 700 !important;
+      transition: transform 0.2s, background 0.2s !important;
     }
-    /* === Header === */
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    .nav-cta:hover {
+      background: var(--accent-hover) !important;
+      color: white !important;
+      transform: translateY(-2px);
+    }
+
+    /* === Hero 橫幅大圖區 === */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 58, 138, 0.85) 100%),
+                  url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
       color: white;
-      padding: 70px 20px 60px;
+      padding: 150px 24px 100px;
       text-align: center;
     }
-    header h1 { font-size: 2.4rem; margin-bottom: 12px; letter-spacing: 1px; font-weight: 900; }
-    header p { font-size: 1.1rem; opacity: 0.9; max-width: 650px; margin: 0 auto 24px; }
-    .badge {
-      display: inline-block;
-      background: var(--accent);
-      color: var(--dark);
-      font-weight: bold;
-      padding: 6px 16px;
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 6px 18px;
       border-radius: 999px;
       font-size: 0.85rem;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
-    .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
-    .section-title {
-      text-align: center;
-      font-size: 1.8rem;
-      color: var(--primary);
-      margin-bottom: 30px;
-      position: relative;
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+      line-height: 1.3;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 720px;
+      margin: 0 auto 32px;
+      color: #e2e8f0;
+      font-weight: 400;
+    }
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 30px;
+      border-radius: 8px;
+      font-size: 1rem;
       font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--dark);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+    .btn-outline:hover {
+      background: white;
+      color: var(--dark);
+      transform: translateY(-2px);
+    }
+
+    /* === 數據亮點條 === */
+    .stats-bar {
+      background: white;
+      margin-top: -40px;
+      max-width: 1050px;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      padding: 24px 30px;
+      position: relative;
+      z-index: 10;
+      border: 1px solid var(--border);
+    }
+    .stat-item {
+      text-align: center;
+      padding: 10px 16px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .stat-desc {
+      font-size: 0.9rem;
+      color: var(--gray);
+      margin-top: 4px;
+    }
+
+    /* === 通用版面排版 === */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-subtitle {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--dark);
+      position: relative;
+      display: inline-block;
     }
     .section-title::after {
       content: "";
       display: block;
       width: 50px;
-      height: 3px;
+      height: 4px;
       background: var(--accent);
-      margin: 8px auto 0;
+      margin: 10px auto 0;
       border-radius: 2px;
     }
-    /* === Analysis Box === */
-    .analysis-box {
-      background: white;
-      padding: 30px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 50px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+
+    /* === 品牌四大零黑箱承諾 === */
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
     }
-    .analysis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
-    .analysis-item { border-left: 4px solid var(--primary-light); padding-left: 14px; }
-    .analysis-item h4 { color: var(--primary); margin-bottom: 6px; font-size: 1.1rem; }
-    .analysis-item p { color: var(--gray); font-size: 0.95rem; }
-    /* === Car Cards === */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 50px; }
-    .card {
-      background: var(--card-bg);
-      border-radius: 12px;
+    .promise-card {
+      background: white;
+      padding: 32px 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
       overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    .promise-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    .promise-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--primary-light);
+    }
+    .promise-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+    .promise-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+    .promise-card p {
+      color: var(--gray);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* === 車款展示區與篩選器 === */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 9px 22px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gray);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+    }
+    .car-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
       border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.25s, box-shadow 0.25s;
     }
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    .car-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
     }
-    .card-header { background: #f1f5f9; padding: 20px; text-align: center; border-bottom: 1px solid var(--border); }
-    .card-header h3 { font-size: 1.3rem; color: var(--dark); margin-top: 4px; }
-    .card-body { padding: 24px; flex-grow: 1; }
-    .card-body ul { list-style: none; margin-bottom: 20px; }
-    .card-body li { margin-bottom: 10px; color: var(--gray); font-size: 0.95rem; }
-    .card-body li strong { color: var(--dark); }
-    .price-tag { font-size: 1.6rem; color: var(--danger); font-weight: bold; text-align: center; margin: 15px 0; }
-    /* === CTA Section === */
-    .cta-section {
-      text-align: center;
-      background: white;
-      padding: 40px 20px;
-      border-radius: 16px;
-      border: 2px dashed var(--primary-light);
+    .car-img-wrapper {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: #e2e8f0;
     }
-    .cta-btn {
-      display: inline-block;
+    .car-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .car-card:hover .car-img {
+      transform: scale(1.05);
+    }
+    .car-badge-hot {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--danger);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+    .car-verified-tag {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(4px);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .car-verified-tag i { color: var(--success); }
+
+    .car-content {
+      padding: 24px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .car-category {
+      font-size: 0.8rem;
+      color: var(--primary-light);
+      font-weight: 700;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .car-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 14px;
+    }
+    .car-specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 12px;
+      padding: 12px;
+      background: #f8fafc;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+      color: var(--gray);
+    }
+    .car-specs span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .car-specs i { color: var(--primary-light); font-size: 0.9rem; }
+
+    .car-features-list {
+      list-style: none;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+    .car-features-list li {
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .car-features-list i { color: var(--success); font-size: 0.85rem; }
+
+    .car-footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .price-box .price-label {
+      font-size: 0.75rem;
+      color: var(--gray);
+    }
+    .price-box .price-amount {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--danger);
+    }
+    .price-box .monthly-calc {
+      font-size: 0.75rem;
+      color: var(--gray);
+    }
+    .car-action-btn {
       background: var(--primary);
       color: white;
-      padding: 14px 36px;
-      font-size: 1.1rem;
-      font-weight: bold;
-      border-radius: 8px;
+      padding: 10px 18px;
+      border-radius: 6px;
       text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
       transition: background 0.2s;
-      margin-top: 15px;
+      cursor: pointer;
+      border: none;
     }
-    .cta-btn:hover { background: var(--primary-dark); }
-    /* === Footer === */
-    footer { text-align: center; padding: 40px 20px; color: var(--gray); font-size: 0.9rem; }
-    @media (max-width: 640px) {
+    .car-action-btn:hover { background: var(--primary-light); }
+
+    /* === 貸款試算工具模組 === */
+    .calculator-section {
+      background: white;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      padding: 40px;
+      margin-top: 20px;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .range-group {
+      margin-bottom: 24px;
+    }
+    .range-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .range-slider {
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background: #cbd5e1;
+      outline: none;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+    .calc-result-box {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+      color: white;
+      padding: 36px 30px;
+      border-radius: var(--radius);
+      text-align: center;
+    }
+    .calc-result-box h4 {
+      font-size: 1rem;
+      opacity: 0.85;
+      margin-bottom: 8px;
+    }
+    .monthly-result {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .calc-note {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    /* === 透明購車 4 步驟 === */
+    .process-timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      position: relative;
+    }
+    .step-box {
+      background: white;
+      padding: 30px 22px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      text-align: center;
+      position: relative;
+    }
+    .step-number {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin: 0 auto 16px;
+    }
+    .step-box h4 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .step-box p {
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    /* === 車主真實見證 === */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .review-card {
+      background: white;
+      padding: 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .review-stars {
+      color: var(--accent);
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+    .review-text {
+      color: #334155;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .reviewer-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .reviewer-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .reviewer-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .reviewer-car {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    /* === 常見問題 FAQ === */
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .faq-question {
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: background 0.2s;
+    }
+    .faq-question:hover { background: #f8fafc; }
+    .faq-answer {
+      padding: 0 24px 20px;
+      color: var(--gray);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      display: none;
+    }
+    .faq-item.open .faq-answer { display: block; }
+    .faq-item.open .faq-question i { transform: rotate(180deg); }
+    .faq-question i { transition: transform 0.2s; color: var(--primary); }
+
+    /* === 預約賞車與聯絡表單 === */
+    .contact-wrapper {
+      background: white;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+    }
+    .contact-info-side {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+      color: white;
+      padding: 48px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .contact-info-side h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      font-weight: 900;
+    }
+    .contact-info-side p {
+      color: #cbd5e1;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+    .contact-list {
+      list-style: none;
+      margin-bottom: 30px;
+    }
+    .contact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+    .contact-list i {
+      color: var(--accent);
+      font-size: 1.2rem;
+      margin-top: 3px;
+    }
+    .form-side {
+      padding: 48px 40px;
+    }
+    .form-side h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+      color: var(--dark);
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--dark);
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border 0.2s;
+    }
+    .form-control:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .submit-btn {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      padding: 14px;
+      border-radius: 6px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 10px;
+    }
+    .submit-btn:hover { background: var(--primary-dark); }
+
+    /* === 浮動 LINE 按鈕 === */
+    .floating-line {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #06c755;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(6, 199, 85, 0.4);
+      z-index: 999;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .floating-line:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(6, 199, 85, 0.5);
+    }
+
+    /* === 車況報告 Modal 彈窗 === */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+    .modal-box {
+      background: white;
+      width: 100%;
+      max-width: 600px;
+      border-radius: var(--radius);
+      padding: 32px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--gray);
+    }
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.95rem;
+    }
+    .report-table th, .report-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .report-table th { background: #f8fafc; color: var(--dark); }
+    .status-ok { color: var(--success); font-weight: 700; }
+
+    /* === 頁尾 Footer === */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 60px 20px 30px;
+      font-size: 0.9rem;
+    }
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .footer-logo {
+      color: white;
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 20px auto 0;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    /* === 響應式手機版適配 === */
+    @media (max-width: 868px) {
       .nav-links { display: none; }
-      header h1 { font-size: 1.9rem; }
+      .hero h1 { font-size: 2.2rem; }
+      .calc-grid { grid-template-columns: 1fr; gap: 24px; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .footer-content { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -182,115 +857,646 @@
 
   <!-- 頂部導覽列 -->
   <nav class="navbar">
-    <a href="#" class="logo">拾光好車 <span>NextDrive</span></a>
+    <a href="#" class="logo">
+      <i class="fa-solid fa-car-side"></i>
+      拾光好車 <span>NextDrive</span>
+    </a>
     <ul class="nav-links">
-      <li><a href="#about">品牌承諾</a></li>
-      <li><a href="#cars">本期好車</a></li>
-      <li><a href="#contact">預約諮詢</a></li>
+      <li><a href="#promise">四大保證</a></li>
+      <li><a href="#cars">在庫好車</a></li>
+      <li><a href="#process">購車流程</a></li>
+      <li><a href="#calculator">分期試算</a></li>
+      <li><a href="#faq">新手問答</a></li>
+      <li><a href="#contact" class="nav-cta">預約看車</a></li>
     </ul>
   </nav>
 
-  <!-- 主視覺標題 -->
-  <header>
-    <div class="badge">萬能科技大學《創意發想與實踐》期中微型創業專案</div>
-    <h1>拾光好車 NextDrive</h1>
-    <p>讓每輛好車，陪伴你的下一段旅程 —— 零話術、全透明的 20~40 萬小資代步車選品所。</p>
+  <!-- Hero 英雄橫幅區 -->
+  <header class="hero">
+    <div class="hero-badge">
+      <i class="fa-solid fa-graduation-cap"></i>
+      萬能科技大學《創意發想與實踐》微型創業成果展示
+    </div>
+    <h1>重新定義二手車買賣體驗<br>全透明、零黑箱的小資好車選品所</h1>
+    <p>
+      專注 20 ~ 40 萬級距都會代步優質選品。開箱每一輛車的底盤與真實履歷，拒絕傳統業務逼單與隱藏手續費，讓年輕人與首購族買第一台車毫無負擔。
+    </p>
+    <div class="hero-buttons">
+      <a href="#cars" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> 瀏覽在庫好車</a>
+      <a href="#contact" class="btn btn-outline"><i class="fa-regular fa-calendar-check"></i> 預約透明賞車</a>
+    </div>
   </header>
 
-  <div class="container">
-    
-    <!-- 學理核心：STP 與品牌主張 -->
-    <section id="about" class="analysis-box">
-      <h2 class="section-title">品牌定位與三大零黑箱承諾</h2>
-      <div class="analysis-grid">
-        <div class="analysis-item">
-          <h4>100% 透明車況報告</h4>
-          <p>底盤無滲漏檢測、車體原版件保證、監理站實體驗證無調表。</p>
-        </div>
-        <div class="analysis-item">
-          <h4>拒絕傳統強推話術</h4>
-          <p>不現場逼單、實車實價無隱藏附加費，新手看車無壓力。</p>
-        </div>
-        <div class="analysis-item">
-          <h4>白紙黑字退車保證</h4>
-          <p>開立履約保證契約，若查出為重大事故、泡水車，全額原價退款。</p>
-        </div>
-        <div class="analysis-item">
-          <h4>小資養車未來規劃</h4>
-          <p>交車提供未來 2 年耗材與保養預估單，買得安心、養得輕鬆。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4P 方案：精選三款小資代步商品展示 -->
-    <section id="cars">
-      <h2 class="section-title">本期嚴選小資代步好車</h2>
-      <div class="grid-3">
-        
-        <div class="card">
-          <div class="card-header">
-            <span style="font-size:0.8rem; color:#2563eb; font-weight:bold;">都會省油王</span>
-            <h3>Toyota Yaris 1.5 經典版</h3>
-          </div>
-          <div class="card-body">
-            <ul>
-              <li><strong>年份／里程：</strong>2016 年 / 78,000 公里</li>
-              <li><strong>外觀車色：</strong>極光白（原漆原版件）</li>
-              <li><strong>認證狀態：</strong>第三方合格認證、無事故泡水</li>
-              <li><strong>特色配備：</strong>超省油耐操、維修零件便宜、都會停車首選</li>
-            </ul>
-            <div class="price-tag">NT$ 288,000</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <span style="font-size:0.8rem; color:#2563eb; font-weight:bold;">魔術大空間</span>
-            <h3>Nissan Tiida 1.6 豪華版</h3>
-          </div>
-          <div class="card-body">
-            <ul>
-              <li><strong>年份／里程：</strong>2015 年 / 85,000 公里</li>
-              <li><strong>外觀車色：</strong>星鑽銀</li>
-              <li><strong>認證狀態：</strong>全車底盤原廠檢查無漏油</li>
-              <li><strong>特色配備：</strong>後座超大腿部空間、恆溫空調、倒車顯影</li>
-            </ul>
-            <div class="price-tag">NT$ 248,000</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <span style="font-size:0.8rem; color:#2563eb; font-weight:bold;">靈活小鋼砲</span>
-            <h3>Honda Fit 1.5 VTi-S</h3>
-          </div>
-          <div class="card-body">
-            <ul>
-              <li><strong>年份／里程：</strong>2014 年 / 92,000 公里</li>
-              <li><strong>外觀車色：</strong>時尚灰</li>
-              <li><strong>認證狀態：</strong>附原廠完整保養履歷、電瓶輪胎剛換新</li>
-              <li><strong>特色配備：</strong>多功能魔術座椅折疊、操控輕快靈巧</li>
-            </ul>
-            <div class="price-tag">NT$ 268,000</div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- MVP 驗證：預約意向登記表單按鈕 -->
-    <section id="contact" class="cta-section">
-      <h3 style="font-size: 1.5rem; margin-bottom: 10px;">想找好車，或是預約透明看車諮詢？</h3>
-      <p style="color: var(--gray);">我們提供一對一買車顧問諮詢與代客客製化尋車服務，絕無推銷壓力。</p>
-      <a href="https://forms.google.com" target="_blank" class="cta-btn">立即填寫賞車諮詢預約單</a>
-    </section>
-
+  <!-- 核心數據亮點 -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-desc">履約重大事故泡水全額退款</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">32 項</div>
+      <div class="stat-desc">底盤與核心電機透明實測</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">0 話術</div>
+      <div class="stat-desc">實車在店、無附加手續費</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2 年</div>
+      <div class="stat-desc">交車附贈耗材養護預估報告</div>
+    </div>
   </div>
 
+  <main>
+    <!-- 四大承諾專區 -->
+    <section id="promise" class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Our Promise</span>
+        <h2 class="section-title">四大零黑箱服務承諾</h2>
+      </div>
+      <div class="promise-grid">
+        <div class="promise-card">
+          <div class="promise-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+          <h3>100% 透明車況報告</h3>
+          <p>底盤升起無滲漏實拍、全車原版件金屬儀器測量，並於監理站實體驗證無調表履歷。</p>
+        </div>
+        <div class="promise-card">
+          <div class="promise-icon"><i class="fa-solid fa-ban"></i></div>
+          <h3>拒絕傳統高壓逼單</h3>
+          <p>現場實車實價標籤，無任何隱藏規費與業務綁約，陪您細細看車無壓力。</p>
+        </div>
+        <div class="promise-card">
+          <div class="promise-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>白紙黑字履約退車</h3>
+          <p>開立正式公證契約，保證非重大事故車、非泡水車、非營業車，若有不實原價退車。</p>
+        </div>
+        <div class="promise-card">
+          <div class="promise-icon"><i class="fa-solid fa-wrench"></i></div>
+          <h3>小資 2 年養車規劃</h3>
+          <p>交車提供未來 2 年消耗品預算表與合作保修廠清單，買車安心、養車輕鬆沒負擔。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 在庫車輛展示專區 (帶真實照片) -->
+    <section id="cars" style="background: #f1f5f9; padding: 80px 0;">
+      <div class="container" style="padding: 0 20px;">
+        <div class="section-header">
+          <span class="section-subtitle">Current Inventory</span>
+          <h2 class="section-title">本期嚴選小資好車</h2>
+        </div>
+
+        <!-- 分類標籤切換 -->
+        <div class="filter-tabs">
+          <button class="tab-btn active" onclick="filterCars('all')">全部在庫 (4)</button>
+          <button class="tab-btn" onclick="filterCars('hatchback')">都會五門掀背 (3)</button>
+          <button class="tab-btn" onclick="filterCars('spacious')">舒適大空間 (1)</button>
+        </div>
+
+        <div class="cars-grid">
+          
+          <!-- 車款 1: Toyota Yaris -->
+          <div class="car-card" data-category="hatchback">
+            <div class="car-img-wrapper">
+              <span class="car-badge-hot">店長力薦</span>
+              <span class="car-verified-tag"><i class="fa-solid fa-circle-check"></i> 認證車況</span>
+              <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80" alt="Toyota Yaris" class="car-img">
+            </div>
+            <div class="car-content">
+              <span class="car-category">都會省油神車</span>
+              <h3 class="car-title">Toyota Yaris 1.5 經典版</h3>
+              <div class="car-specs">
+                <span><i class="fa-regular fa-calendar"></i> 2016 年份</span>
+                <span><i class="fa-solid fa-gauge"></i> 78,000 公里</span>
+                <span><i class="fa-solid fa-gas-pump"></i> 17.2 km/L</span>
+                <span><i class="fa-solid fa-palette"></i> 極光白 (原漆)</span>
+              </div>
+              <ul class="car-features-list">
+                <li><i class="fa-solid fa-check"></i> 第三方認證合格、車台無熔接重焊</li>
+                <li><i class="fa-solid fa-check"></i> 剛完成 8 萬公里全車大保養、四輪新胎</li>
+                <li><i class="fa-solid fa-check"></i> 倒車雷達、皮質座椅、都會停車極順手</li>
+              </ul>
+              <div class="car-footer">
+                <div class="price-box">
+                  <div class="price-label">現金優惠價</div>
+                  <div class="price-amount">NT$ 288,000</div>
+                  <div class="monthly-calc">月付約 NT$ 4,900 起</div>
+                </div>
+                <button class="car-action-btn" onclick="openReportModal('Toyota Yaris 1.5 經典版', '2016 年 / 78,000 公里', 'NT$ 288,000', '無事故、無泡水、無調表、底盤全乾爽無滲漏。原廠版件完整度 100%。')">車況報告</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 車款 2: Nissan Tiida -->
+          <div class="car-card" data-category="spacious">
+            <div class="car-img-wrapper">
+              <span class="car-verified-tag"><i class="fa-solid fa-circle-check"></i> 認證車況</span>
+              <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80" alt="Nissan Tiida" class="car-img">
+            </div>
+            <div class="car-content">
+              <span class="car-category">魔術大空間</span>
+              <h3 class="car-title">Nissan Tiida 1.6 豪華版</h3>
+              <div class="car-specs">
+                <span><i class="fa-regular fa-calendar"></i> 2015 年份</span>
+                <span><i class="fa-solid fa-gauge"></i> 85,000 公里</span>
+                <span><i class="fa-solid fa-gas-pump"></i> 16.0 km/L</span>
+                <span><i class="fa-solid fa-palette"></i> 星鑽銀</span>
+              </div>
+              <ul class="car-features-list">
+                <li><i class="fa-solid fa-check"></i> 後座跨級距超大膝部空間、長途不累</li>
+                <li><i class="fa-solid fa-check"></i> 恆溫空調、多媒體大螢幕、倒車顯影</li>
+                <li><i class="fa-solid fa-check"></i> 一手公教人員代步車、室內車庫停放</li>
+              </ul>
+              <div class="car-footer">
+                <div class="price-box">
+                  <div class="price-label">現金優惠價</div>
+                  <div class="price-amount">NT$ 248,000</div>
+                  <div class="monthly-calc">月付約 NT$ 4,200 起</div>
+                </div>
+                <button class="car-action-btn" onclick="openReportModal('Nissan Tiida 1.6 豪華版', '2015 年 / 85,000 公里', 'NT$ 248,000', '底盤三角架與減震筒功能正常，無異音無滲油。原廠定期換油履歷齊全。')">車況報告</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 車款 3: Honda Fit -->
+          <div class="car-card" data-category="hatchback">
+            <div class="car-img-wrapper">
+              <span class="car-badge-hot">年輕首選</span>
+              <span class="car-verified-tag"><i class="fa-solid fa-circle-check"></i> 認證車況</span>
+              <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=800&q=80" alt="Honda Fit" class="car-img">
+            </div>
+            <div class="car-content">
+              <span class="car-category">靈活小鋼砲</span>
+              <h3 class="car-title">Honda Fit 1.5 VTi-S</h3>
+              <div class="car-specs">
+                <span><i class="fa-regular fa-calendar"></i> 2014 年份</span>
+                <span><i class="fa-solid fa-gauge"></i> 92,000 公里</span>
+                <span><i class="fa-solid fa-gas-pump"></i> 16.7 km/L</span>
+                <span><i class="fa-solid fa-palette"></i> 時尚灰</span>
+              </div>
+              <ul class="car-features-list">
+                <li><i class="fa-solid fa-check"></i> 獨家 Ultra Seat 魔術多功能摺疊座椅</li>
+                <li><i class="fa-solid fa-check"></i> 換檔撥片、定速巡航、動力輕快靈巧</li>
+                <li><i class="fa-solid fa-check"></i> 全車已做美容鍍膜、電瓶與煞車皮剛換新</li>
+              </ul>
+              <div class="car-footer">
+                <div class="price-box">
+                  <div class="price-label">現金優惠價</div>
+                  <div class="price-amount">NT$ 268,000</div>
+                  <div class="monthly-calc">月付約 NT$ 4,500 起</div>
+                </div>
+                <button class="car-action-btn" onclick="openReportModal('Honda Fit 1.5 VTi-S', '2014 年 / 92,000 公里', 'NT$ 268,000', '引擎無積碳、變速箱跳檔順暢無頓挫，經第三方全方位鑑定評級 A 級優等。')">車況報告</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 車款 4: Mazda 3 -->
+          <div class="car-card" data-category="hatchback">
+            <div class="car-img-wrapper">
+              <span class="car-verified-tag"><i class="fa-solid fa-circle-check"></i> 認證車況</span>
+              <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80" alt="Mazda 3" class="car-img">
+            </div>
+            <div class="car-content">
+              <span class="car-category">日系高質感掀背</span>
+              <h3 class="car-title">Mazda 3 2.0 五門尊榮版</h3>
+              <div class="car-specs">
+                <span><i class="fa-regular fa-calendar"></i> 2015 年份</span>
+                <span><i class="fa-solid fa-gauge"></i> 89,000 公里</span>
+                <span><i class="fa-solid fa-gas-pump"></i> 15.9 km/L</span>
+                <span><i class="fa-solid fa-palette"></i> 魂動紅</span>
+              </div>
+              <ul class="car-features-list">
+                <li><i class="fa-solid fa-check"></i> 魂動流線外觀、質感皮質內裝</li>
+                <li><i class="fa-solid fa-check"></i> Push Start 免鑰匙啟動、中控旋鈕控制</li>
+                <li><i class="fa-solid fa-check"></i> 底盤操控紮實，兼具帥氣外型與通勤實用性</li>
+              </ul>
+              <div class="car-footer">
+                <div class="price-box">
+                  <div class="price-label">現金優惠價</div>
+                  <div class="price-amount">NT$ 338,000</div>
+                  <div class="monthly-calc">月付約 NT$ 5,800 起</div>
+                </div>
+                <button class="car-action-btn" onclick="openReportModal('Mazda 3 2.0 尊榮版', '2015 年 / 89,000 公里', 'NT$ 338,000', '車骨大樑完整無扭曲修復，全車電腦檢測零故障碼，冷氣出風溫度冷冽。')">車況報告</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 小資購車貸款試算工具模組 -->
+    <section id="calculator" class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Financial Calculator</span>
+        <h2 class="section-title">小資購車分期輕鬆算</h2>
+      </div>
+
+      <div class="calculator-section">
+        <div class="calc-grid">
+          <div>
+            <div class="range-group">
+              <div class="range-header">
+                <span>欲購車價</span>
+                <span id="carPriceDisplay" style="color:var(--primary); font-weight:700;">NT$ 280,000</span>
+              </div>
+              <input type="range" min="150000" max="500000" step="10000" value="280000" class="range-slider" id="carPriceRange" oninput="calculateLoan()">
+            </div>
+
+            <div class="range-group">
+              <div class="range-header">
+                <span>自備頭期款</span>
+                <span id="downPaymentDisplay" style="color:var(--primary); font-weight:700;">NT$ 30,000</span>
+              </div>
+              <input type="range" min="0" max="150000" step="5000" value="30000" class="range-slider" id="downPaymentRange" oninput="calculateLoan()">
+            </div>
+
+            <div class="range-group">
+              <div class="range-header">
+                <span>分期期數</span>
+                <span id="termDisplay" style="color:var(--primary); font-weight:700;">60 期 (5 年)</span>
+              </div>
+              <input type="range" min="24" max="60" step="12" value="60" class="range-slider" id="termRange" oninput="calculateLoan()">
+            </div>
+          </div>
+
+          <div class="calc-result-box">
+            <h4>每月預估輕鬆繳款</h4>
+            <div class="monthly-result" id="monthlyPaymentResult">NT$ 4,680</div>
+            <p class="calc-note">
+              * 以優質小資利率約 4.5% 本利平均攤還試算，實際核貸成數與利率將依個人信用條件與銀行審核標準為準。無強制綁約、亦支援全額現金購車。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 透明購車 4 大流程 -->
+    <section id="process" style="background: #f8fafc; padding: 80px 0; border-top: 1px solid var(--border);">
+      <div class="container" style="padding: 0 20px;">
+        <div class="section-header">
+          <span class="section-subtitle">Simple Steps</span>
+          <h2 class="section-title">四步驟安心透明購車</h2>
+        </div>
+        <div class="process-timeline">
+          <div class="step-box">
+            <div class="step-number">1</div>
+            <h4>線上諮詢確認</h4>
+            <p>告知通勤需求與預算，線上提供在庫實車影片與第三方車況鑑定證書。</p>
+          </div>
+          <div class="step-box">
+            <div class="step-number">2</div>
+            <h4>實體驗收路試</h4>
+            <p>專人陪同實車檢驗，實地試駕確認變速箱檔位、冷氣風量與底盤穩定度。</p>
+          </div>
+          <div class="step-box">
+            <div class="step-number">3</div>
+            <h4>履約契約簽署</h4>
+            <p>白紙黑字載明車況認證與非事故泡水承諾，若有不實原價購回，保障法律效益。</p>
+          </div>
+          <div class="step-box">
+            <div class="step-number">4</div>
+            <h4>大保養點交交車</h4>
+            <p>全車清潔美容、機油五油三水換新，附贈未來兩年耗材養護預估手冊交車。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 真實車主見證 -->
+    <section class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Testimonials</span>
+        <h2 class="section-title">聽聽小資車主們怎麼說</h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">「身為剛出社會的新鮮人，原本超怕被傳統中古車行坑。拾光好車直接把車架起來給我看底盤，連換了哪顆螺絲都跟我說，完全沒有壓迫感！」</p>
+          <div class="reviewer-info">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="王小姐" class="reviewer-avatar">
+            <div>
+              <div class="reviewer-name">王小姐（桃園平鎮）</div>
+              <div class="reviewer-car">購買車款：Toyota Yaris 1.5</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">「因為有載長輩和出遊露營需求，顧問推薦我 Tiida，空間真的大到嚇人！而且交車前幫我做完全車耗材更換，開了半年多完全沒出問題。」</p>
+          <div class="reviewer-info">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="陳先生" class="reviewer-avatar">
+            <div>
+              <div class="reviewer-name">陳先生（中壢區工程師）</div>
+              <div class="reviewer-car">購買車款：Nissan Tiida 1.6</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">「價格完全實車實價！沒有去到現場又說要收開辦費還是代辦費，合約條款每一條都解釋給我聽，很適合想買二手車卻不懂車的女生！」</p>
+          <div class="reviewer-info">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="張小姐" class="reviewer-avatar">
+            <div>
+              <div class="reviewer-name">張同學（萬能科大校友）</div>
+              <div class="reviewer-car">購買車款：Honda Fit 1.5</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 常見問答 FAQ -->
+    <section id="faq" style="background: #f1f5f9; padding: 80px 0;">
+      <div class="container" style="padding: 0 20px;">
+        <div class="section-header">
+          <span class="section-subtitle">FAQ</span>
+          <h2 class="section-title">買中古車常見疑問</h2>
+        </div>
+        <div class="faq-container">
+          <div class="faq-item open">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span>Q1. 你們如何保證不是事故車或泡水車？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              每台入庫車輛皆通過第三方公證機構（如 YES 或日本鑑定標準）檢驗，並主動開立具有法律效力的履約保證合約。若經原廠或公證第三方查出有重大結構接合、大樑傷損或泡水，我們保證 100% 全額無條件原價退車。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span>Q2. 網站上的標價是實售價嗎？會不會加收其他費用？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              所有車輛標價皆為 100%「實車實價」，絕無任何巧立名目的茶水費、清潔手續費或強迫綁約貸款。唯一需要額外支付的僅為監理站當年度法定規費（稅金按日分攤、強制險與過戶規費，實報實銷）。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span>Q3. 新手首購族如果沒有太多自備款，可以協助辦理分期嗎？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              可以的！我們配合多家大型商業銀行與合法融資機構，提供透明低利率貸款方案。若具備勞保、薪轉或信用卡正常繳款紀錄，最快當日可線上審核完畢，頭期款 2~3 萬即可輕鬆把車開回家。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span>Q4. 買車後如果有保養或維修問題怎麼辦？</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              我們在桃園中壢與大台北地區皆有嚴選的配合民間優良保修廠，交車時會附贈一份「小資兩年養護清冊」，清楚標示何時該換機油、何時該換變速箱油，並享有合作廠之零件優惠價。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 預約賞車 & 聯絡我們 -->
+    <section id="contact" class="container">
+      <div class="contact-wrapper">
+        <div class="contact-info-side">
+          <div>
+            <h3>預約透明看車諮詢</h3>
+            <p>歡迎預約一對一賞車體驗，由專屬顧問為您客觀分析適合車款，無任何推銷壓力。</p>
+            <ul class="contact-list">
+              <li>
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                  <strong>展間據點</strong><br>
+                  桃園市中壢區萬能路 1 號（萬能科技大學周邊創客基地）
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                  <strong>預約專線</strong><br>
+                  0988-123-456 / (03) 451-5811
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-clock"></i>
+                <div>
+                  <strong>營業時間</strong><br>
+                  週一至週六 10:00 - 20:00（預約制，日可特別安排）
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <span style="font-size:0.85rem; color:#cbd5e1;">LINE 官方線上諮詢 ID: @nextdrive_tw</span>
+          </div>
+        </div>
+
+        <div class="form-side">
+          <h3>立即填寫賞車意向</h3>
+          <form onsubmit="handleFormSubmit(event)">
+            <div class="form-group">
+              <label for="name">您的姓名 *</label>
+              <input type="text" id="name" class="form-control" placeholder="例如：林先生 / 陳小姐" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">聯絡電話 / 行動電話 *</label>
+              <input type="tel" id="phone" class="form-control" placeholder="09xx-xxx-xxx" required>
+            </div>
+            <div class="form-group">
+              <label for="carSelect">感興趣的車款</label>
+              <select id="carSelect" class="form-control">
+                <option value="yaris">Toyota Yaris 1.5 經典版 (NT$ 28.8萬)</option>
+                <option value="tiida">Nissan Tiida 1.6 豪華版 (NT$ 24.8萬)</option>
+                <option value="fit">Honda Fit 1.5 VTi-S (NT$ 26.8萬)</option>
+                <option value="mazda3">Mazda 3 2.0 五門尊榮 (NT$ 33.8萬)</option>
+                <option value="custom">我想尋求其他小資代步客製化找車</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="date">希望預約看車日期</label>
+              <input type="date" id="date" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="notes">其他需求或問題備註</label>
+              <textarea id="notes" rows="3" class="form-control" placeholder="例如：平日晚上方便、想了解分期貸款條件..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn"><i class="fa-regular fa-paper-plane"></i> 送出預約諮詢</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 車況詳細履歷彈窗 Modal -->
+  <div class="modal-overlay" id="reportModal" onclick="closeModalOnOverlay(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeReportModal()">&times;</button>
+      <h3 id="modalCarTitle" style="font-size:1.4rem; font-weight:800; color:var(--primary); margin-bottom:6px;">車況履歷報告</h3>
+      <p id="modalCarSub" style="color:var(--gray); font-size:0.9rem; margin-bottom:16px;">2016 年 / 78,000 公里</p>
+      
+      <table class="report-table">
+        <tbody>
+          <tr>
+            <th>重大結構碰撞檢驗</th>
+            <td class="status-ok"><i class="fa-solid fa-circle-check"></i> 合格通過（ABC柱、大樑原件完整）</td>
+          </tr>
+          <tr>
+            <th>泡水與積水痕跡檢測</th>
+            <td class="status-ok"><i class="fa-solid fa-circle-check"></i> 合格通過（無泥沙滲入、線束完整）</td>
+          </tr>
+          <tr>
+            <th>監理站里程紀錄驗證</th>
+            <td class="status-ok"><i class="fa-solid fa-circle-check"></i> 履歷相符（實體驗證保證無調表）</td>
+          </tr>
+          <tr>
+            <th>底盤機油動力測試</th>
+            <td class="status-ok"><i class="fa-solid fa-circle-check"></i> 合格通過（油底殼無滲漏、變速箱平穩）</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4 style="font-size:1rem; margin-bottom:8px;">專家檢驗細項備註：</h4>
+      <p id="modalCarDetail" style="font-size:0.95rem; color:#475569; background:#f8fafc; padding:12px; border-radius:6px; line-height:1.6;">
+        各部機件良好，電瓶健康度 92%，輪胎胎紋深度 5.2mm（尚可使用約 25,000 公里）。
+      </p>
+
+      <div style="margin-top:24px; text-align:right;">
+        <a href="#contact" class="btn btn-primary" onclick="closeReportModal()" style="font-size:0.9rem; padding:10px 20px;">預約現場實地試車</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 浮動 LINE 諮詢按鈕 -->
+  <a href="https://line.me" target="_blank" class="floating-line">
+    <i class="fa-brands fa-line" style="font-size:1.5rem;"></i>
+    <span>LINE 專人線上問車</span>
+  </a>
+
+  <!-- 頁尾 Footer -->
   <footer>
-    <p>萬能科技大學 創意發想與實踐（11501）期中報告成果展示</p>
-    <p>© 2026 拾光好車 NextDrive. All Rights Reserved.</p>
+    <div class="footer-content">
+      <div>
+        <div class="footer-logo">
+          <i class="fa-solid fa-car-side" style="color:var(--accent);"></i>
+          拾光好車 <span>NextDrive</span>
+        </div>
+        <p style="line-height:1.7; max-width:420px; font-size:0.9rem;">
+          堅持「透明報告、零推銷話術、實車在店、白紙黑字退車保證」。致力於成為每位小資族、社會新鮮人與首購家庭最信賴的二手好車首選品牌。
+        </p>
+      </div>
+
+      <div>
+        <h4 style="color:white; margin-bottom:14px; font-size:1rem;">快速導覽</h4>
+        <ul style="list-style:none; line-height:2.2; font-size:0.9rem;">
+          <li><a href="#promise" style="color:#94a3b8; text-decoration:none;">四大保證</a></li>
+          <li><a href="#cars" style="color:#94a3b8; text-decoration:none;">精選代步車</a></li>
+          <li><a href="#calculator" style="color:#94a3b8; text-decoration:none;">貸款月付試算</a></li>
+          <li><a href="#faq" style="color:#94a3b8; text-decoration:none;">常見問題解答</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 style="color:white; margin-bottom:14px; font-size:1rem;">專案資訊</h4>
+        <p style="font-size:0.9rem; line-height:1.8;">
+          萬能科技大學<br>
+          創意發想與實踐（11501）<br>
+          期中微型創業專案展示<br>
+          學生團隊實作作品
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 拾光好車 NextDrive. All Rights Reserved. 學術專題展示使用。</p>
+    </div>
   </footer>
+
+  <!-- 互動腳本 JavaScript -->
+  <script>
+    // 1. 車輛分類篩選器
+    function filterCars(category) {
+      const cards = document.querySelectorAll('.car-card');
+      const buttons = document.querySelectorAll('.tab-btn');
+
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // 2. 貸款分期計算器
+    function calculateLoan() {
+      const price = parseInt(document.getElementById('carPriceRange').value);
+      const down = parseInt(document.getElementById('downPaymentRange').value);
+      const term = parseInt(document.getElementById('termRange').value);
+
+      document.getElementById('carPriceDisplay').innerText = `NT$ ${price.toLocaleString()}`;
+      document.getElementById('downPaymentDisplay').innerText = `NT$ ${down.toLocaleString()}`;
+      document.getElementById('termDisplay').innerText = `${term} 期 (${term / 12} 年)`;
+
+      const loanAmount = Math.max(0, price - down);
+      const annualRate = 0.045; // 4.5% 年利率
+      const monthlyRate = annualRate / 12;
+
+      let monthlyPayment = 0;
+      if (loanAmount > 0) {
+        monthlyPayment = Math.round((loanAmount * monthlyRate * Math.pow(1 + monthlyRate, term)) / (Math.pow(1 + monthlyRate, term) - 1));
+      }
+
+      document.getElementById('monthlyPaymentResult').innerText = `NT$ ${monthlyPayment.toLocaleString()}`;
+    }
+
+    // 3. FAQ 手風琴切換
+    function toggleFaq(element) {
+      const item = element.parentElement;
+      item.classList.toggle('open');
+    }
+
+    // 4. 車況報告彈窗
+    function openReportModal(carName, specs, price, detail) {
+      document.getElementById('modalCarTitle').innerText = `${carName} —— 車況履歷報告`;
+      document.getElementById('modalCarSub').innerText = `${specs} ｜ 現金標價：${price}`;
+      document.getElementById('modalCarDetail').innerText = detail;
+      document.getElementById('reportModal').style.display = 'flex';
+    }
+
+    function closeReportModal() {
+      document.getElementById('reportModal').style.display = 'none';
+    }
+
+    function closeModalOnOverlay(e) {
+      if (e.target.id === 'reportModal') {
+        closeReportModal();
+      }
+    }
+
+    // 5. 預約賞車表單送出提示
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const car = document.getElementById('carSelect').options[document.getElementById('carSelect').selectedIndex].text;
+      
+      alert(`感謝您，${name}！我們已收到您的賞車預約意向：\n車款：${car}\n我們將於 2 小時內透過電話 (${phone}) 與您確認看車時間！`);
+      e.target.reset();
+    }
+  </script>
 
 </body>
 </html>
