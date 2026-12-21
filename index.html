@@ -844,10 +844,473 @@
     }
 
     /* === 響應式手機版適配 === */
+    section[id], div[id^="final-"] {
+      scroll-margin-top: 84px;
+    }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: white;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .nav-final-pill {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a !important;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      white-space: nowrap;
+    }
+    .nav-final-pill:hover {
+      background: var(--accent);
+      color: var(--dark) !important;
+    }
+
+    /* === 期末實踐升級專區樣式 === */
+    .final-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #1d4ed8 100%);
+      color: white;
+      padding: 64px 20px 56px;
+      text-align: center;
+      border-top: 4px solid var(--accent);
+    }
+    .final-banner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .final-banner h2 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .final-banner p {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      color: #cbd5e1;
+      font-size: 1rem;
+    }
+    .final-quick-pills {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .final-quick-pills a {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .final-quick-pills a:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--dark);
+      transform: translateY(-2px);
+    }
+    .final-step-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    /* 步驟 1：洋蔥模型 & 盲點修補 */
+    .onion-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+    .onion-visual {
+      background: radial-gradient(circle at center, #fef3c7 0%, #dbeafe 48%, #e0e7ff 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .onion-ring {
+      border-radius: 12px;
+      padding: 16px 20px;
+      border-left: 5px solid var(--primary);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: var(--shadow-sm);
+    }
+    .onion-ring.core { border-left-color: var(--accent); }
+    .onion-ring.actual { border-left-color: var(--primary-light); }
+    .onion-ring.augmented { border-left-color: var(--success); }
+    .onion-ring h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .onion-ring p {
+      font-size: 0.9rem;
+      color: #475569;
+    }
+    .blindspot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .blindspot-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      border-top: 4px solid var(--danger);
+    }
+    .blindspot-card h4 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+    .blindspot-q {
+      background: #fef2f2;
+      color: #991b1b;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    .blindspot-a {
+      background: #ecfdf5;
+      color: #065f46;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    /* 步驟 2：財務表與 BEP 試算 */
+    .finance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .finance-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .finance-card h4 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .finance-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .finance-table th, .finance-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .finance-table th {
+      background: #f8fafc;
+      color: var(--dark);
+      font-weight: 700;
+    }
+    .finance-table td.num, .finance-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .finance-table tr.total-row td {
+      font-weight: 800;
+      background: #eff6ff;
+      color: var(--primary);
+      border-top: 2px solid #bfdbfe;
+    }
+    .bep-highlight-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: white;
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .bep-kpi {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .bep-kpi .big {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    /* 步驟 3：供應鏈與風險備案 */
+    .supply-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .supply-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .supply-card h4 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .supply-card i { color: var(--primary-light); }
+    .risk-table-wrap {
+      overflow-x: auto;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .risk-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.92rem;
+    }
+    .risk-table th, .risk-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .risk-table th {
+      background: #0f172a;
+      color: white;
+      font-weight: 700;
+    }
+    .risk-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    /* 步驟 4：12 週視覺化甘特圖 */
+    .gantt-wrap {
+      overflow-x: auto;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+    }
+    .gantt-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 0.88rem;
+    }
+    .gantt-table th, .gantt-table td {
+      border: 1px solid var(--border);
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .gantt-table th {
+      background: #0f172a;
+      color: white;
+      font-weight: 700;
+    }
+    .gantt-table td.task-col {
+      text-align: left;
+      min-width: 240px;
+      background: #f8fafc;
+    }
+    .gantt-bar-cell {
+      padding: 0 !important;
+      position: relative;
+    }
+    .gantt-fill {
+      height: 24px;
+      margin: 4px 2px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .g-p1 { background: #2563eb; }
+    .g-p2 { background: #f59e0b; color: #0f172a !important; }
+    .g-p3 { background: #10b981; }
+    .g-p4 { background: #6366f1; }
+
+    /* 步驟 5：公關事件行銷與促銷 */
+    .pr-promo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .pr-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      border-top: 4px solid var(--accent);
+    }
+    .pr-card.promo { border-top-color: var(--success); }
+    .pr-card h4 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--dark);
+    }
+    .pr-list {
+      list-style: none;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    .pr-list li {
+      margin-bottom: 10px;
+      padding-left: 22px;
+      position: relative;
+    }
+    .pr-list li i {
+      position: absolute;
+      left: 0;
+      top: 4px;
+      color: var(--primary-light);
+    }
+
+    /* 步驟 6：30/60/90 天 KPI 儀表板與 Pivot */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .kpi-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .kpi-30 { background: #dbeafe; color: #1e40af; }
+    .kpi-60 { background: #fef3c7; color: #92400e; }
+    .kpi-90 { background: #d1fae5; color: #065f46; }
+    .kpi-metric-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.92rem;
+    }
+    .kpi-metric-row:last-child { border-bottom: none; }
+    .kpi-metric-row strong { color: var(--primary); }
+    .pivot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .pivot-card {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 5px solid var(--danger);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .pivot-card h4 {
+      color: #991b1b;
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 0.85rem; }
+    }
     @media (max-width: 868px) {
-      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(15, 23, 42, 0.98);
+        flex-direction: column;
+        padding: 16px 24px 24px;
+        gap: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .nav-links.open { display: flex; }
       .hero h1 { font-size: 2.2rem; }
       .calc-grid { grid-template-columns: 1fr; gap: 24px; }
+      .onion-wrapper { grid-template-columns: 1fr; }
+      .bep-highlight-box { grid-template-columns: 1fr; }
       .contact-wrapper { grid-template-columns: 1fr; }
       .footer-content { grid-template-columns: 1fr; }
     }
@@ -861,12 +1324,21 @@
       <i class="fa-solid fa-car-side"></i>
       拾光好車 <span>NextDrive</span>
     </a>
-    <ul class="nav-links">
+    <button class="nav-toggle" onclick="toggleMobileNav()" aria-label="切換選單">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="navLinks">
       <li><a href="#promise">四大保證</a></li>
       <li><a href="#cars">在庫好車</a></li>
       <li><a href="#process">購車流程</a></li>
       <li><a href="#calculator">分期試算</a></li>
       <li><a href="#faq">新手問答</a></li>
+      <li><a href="#final-step1" class="nav-final-pill">1.洋蔥模型</a></li>
+      <li><a href="#final-step2" class="nav-final-pill">2.損益試算</a></li>
+      <li><a href="#final-step3" class="nav-final-pill">3.供應風險</a></li>
+      <li><a href="#final-step4" class="nav-final-pill">4.甘特圖</a></li>
+      <li><a href="#final-step5" class="nav-final-pill">5.公關促銷</a></li>
+      <li><a href="#final-step6" class="nav-final-pill">6.KPI軸轉</a></li>
       <li><a href="#contact" class="nav-cta">預約看車</a></li>
     </ul>
   </nav>
@@ -1265,6 +1737,459 @@
       </div>
     </section>
 
+    <!-- =========================================================
+         🏆 期末實踐升級專區（階段 4 執行與控制 × 階段 5 完整整合）
+         ========================================================= -->
+    <div id="final-upgrade" class="final-banner">
+      <div class="final-banner-badge">
+        <i class="fa-solid fa-trophy"></i>
+        期末實踐升級專區｜SOP 階段 4 執行與控制 × 階段 5 完整企劃整合
+      </div>
+      <h2>從企劃草案進化為可落地的商業實戰藍圖</h2>
+      <p>
+        完整保留期中「拾光好車 NextDrive」品牌定位與展示原型，進一步補齊產品三層次拆解、3~5 萬輕資產啟動財務與損益平衡、供應鏈與風險備案、12 週甘特圖、公關事件行銷與 30/60/90 天 KPI 軸轉控制機制。
+      </p>
+      <div class="final-quick-pills">
+        <a href="#final-step1">步驟 1｜三層次洋蔥模型與盲點修補</a>
+        <a href="#final-step2">步驟 2｜初期預算與損益平衡試算</a>
+        <a href="#final-step3">步驟 3｜資源供應鏈與風險備案</a>
+        <a href="#final-step4">步驟 4｜12 週視覺化甘特圖</a>
+        <a href="#final-step5">步驟 5｜公關事件行銷與促銷</a>
+        <a href="#final-step6">步驟 6｜30/60/90 天 KPI 與軸轉</a>
+      </div>
+    </div>
+
+    <!-- 期末步驟 1：產品三層次洋蔥模型與盲點修補 -->
+    <section id="final-step1" class="container">
+      <div class="section-header">
+        <span class="final-step-badge">期末步驟 1｜產品學理升級 × 投資人盲點修補</span>
+        <span class="section-subtitle">Product Onion Model &amp; Blindspot Fix</span>
+        <h2 class="section-title">產品三層次洋蔥模型與商業盲點修補</h2>
+      </div>
+
+      <div class="onion-wrapper">
+        <div class="onion-visual">
+          <div class="onion-ring core">
+            <h4><i class="fa-solid fa-heart" style="color:var(--accent);"></i> 第一層：核心利益（Core Benefit）</h4>
+            <p>賣的不只是代步工具，而是<strong>「零焦慮的移動自由與人生第一台車的安全感」</strong>——讓小資族不被話術坑殺，安心實現通勤與出遊自主權。</p>
+          </div>
+          <div class="onion-ring actual">
+            <h4><i class="fa-solid fa-car" style="color:var(--primary-light);"></i> 第二層：有形產品（Actual Product）</h4>
+            <p>嚴選 20~40 萬日系高妥善率車款（Yaris / Tiida / Fit / Mazda 3），搭配<strong>32 項底盤實測報告</strong>、<strong>YES/JAAA 第三方鑑定證書</strong>與<strong>白紙黑字履約退車契約</strong>。</p>
+          </div>
+          <div class="onion-ring augmented">
+            <h4><i class="fa-solid fa-gift" style="color:var(--success);"></i> 第三層：延伸利益（Augmented Product）</h4>
+            <p>交車附贈<strong>「小資 2 年耗材養護預估清冊」</strong>、合作甲級保修廠零件優惠、LINE 專人 1 對 1 養車顧問與透明低利分期代辦服務。</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:1.35rem; font-weight:800; color:var(--dark); margin-bottom:14px;">
+            <i class="fa-solid fa-layer-group" style="color:var(--primary);"></i> 為什麼要拆解產品三層次？
+          </h3>
+          <p style="color:#475569; font-size:0.96rem; margin-bottom:16px;">
+            傳統中古車行只停留在「賣車體本身（有形產品）」的價格戰，導致消費者因資訊不對稱而產生高度防備。NextDrive 透過洋蔥模型，將核心價值定錨於「消除首購族焦慮」，並把原本抽象的信任感具象化為「32 項實測報告＋2 年養護清冊」，大幅拉開與傳統車行的差異化護城河。
+          </p>
+          <div style="background:#f1f5f9; border-radius:10px; padding:16px 20px; border-left:4px solid var(--primary);">
+            <strong style="color:var(--primary);">品牌差異化定位：</strong>
+            <span style="color:#334155; font-size:0.92rem;">別人賣的是「一台二手車」，我們交付的是「可預期未來兩年養車成本的安心移動方案」。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blindspot-grid">
+        <div class="blindspot-card">
+          <h4><i class="fa-solid fa-triangle-exclamation" style="color:var(--danger);"></i> 商業盲點一：輕資產新創的信任門檻</h4>
+          <div class="blindspot-q">
+            <strong>嚴格投資人質疑：</strong>微型品牌缺乏大型連鎖車商（如 SUM、SAVE）的實體大展間與知名度，首購族憑什麼相信你們不是「個人跑單幫」或「調表車」？
+          </div>
+          <div class="blindspot-a">
+            <strong>具體修補解方：</strong>與桃園中壢在地合法立案甲級保修廠及第三方公正鑑定機構簽訂「先鑑定、後上架」協議；每輛車在網頁直接公開<strong>車身號碼後五碼、監理站里程截圖與頂高機底盤實拍 QR Code</strong>，將個人信用升級為制度化透明。
+          </div>
+        </div>
+
+        <div class="blindspot-card">
+          <h4><i class="fa-solid fa-triangle-exclamation" style="color:var(--danger);"></i> 商業盲點二：低啟動資金與囤車資金壓力</h4>
+          <div class="blindspot-q">
+            <strong>嚴格投資人質疑：</strong>啟動資金僅 3~5 萬元，但一台二手車進價動輒 20~30 萬元，若採傳統囤貨買斷模式根本無法運轉，單收仲介費又怕利潤過薄？
+          </div>
+          <div class="blindspot-a">
+            <strong>具體修補解方：</strong>捨棄重資產囤車，改採<strong>「合作認證車庫聯賣＋客製化代尋（誠意金 NT$ 3,000）」</strong>零庫存模式；同時推出高毛利<strong>「交車安心套件（五油三水大保養＋行車紀錄器＋美容）」</strong>，將單筆貢獻毛利穩定拉升至 NT$ 15,500。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 期末步驟 2：初期預算與損益平衡試算表 -->
+    <section id="final-step2" style="background: #f1f5f9; padding: 80px 0;">
+      <div class="container" style="padding: 0 20px;">
+        <div class="section-header">
+          <span class="final-step-badge">期末步驟 2｜財務控制 × 損益平衡精算</span>
+          <span class="section-subtitle">Budget &amp; Break-Even Analysis</span>
+          <h2 class="section-title">初期預算、定價策略與損益平衡試算表</h2>
+        </div>
+
+        <div class="finance-grid">
+          <!-- 初期開辦預算表 -->
+          <div class="finance-card">
+            <h4><i class="fa-solid fa-wallet"></i> 1. 初期開辦預算表（固定成本）</h4>
+            <table class="finance-table">
+              <thead>
+                <tr>
+                  <th>投入項目</th>
+                  <th class="num">預算金額</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>品牌官網、網域與雲端託管建置</td>
+                  <td class="num">NT$ 3,500</td>
+                </tr>
+                <tr>
+                  <td>檢測工具（漆面測厚儀、OBD-II 診斷器、穩定器）</td>
+                  <td class="num">NT$ 12,500</td>
+                </tr>
+                <tr>
+                  <td>定型化履約保證契約公證與商業登記規費</td>
+                  <td class="num">NT$ 8,000</td>
+                </tr>
+                <tr>
+                  <td>實車 QR Code 牌卡與 2 年養護手冊印製</td>
+                  <td class="num">NT$ 6,000</td>
+                </tr>
+                <tr>
+                  <td>初期社群導流與 KOC 實測合作準備金</td>
+                  <td class="num">NT$ 12,000</td>
+                </tr>
+                <tr class="total-row">
+                  <td>初期固定成本總計（符合 3~5 萬微型創業）</td>
+                  <td class="num">NT$ 42,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 單筆成交成本結構 -->
+          <div class="finance-card">
+            <h4><i class="fa-solid fa-tags"></i> 2. 單筆成交定價與變動成本結構</h4>
+            <table class="finance-table">
+              <thead>
+                <tr>
+                  <th>計價項目（以均價 28 萬代步車為基準）</th>
+                  <th class="num">金額 / 佔比</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>單筆服務總收入</strong>（公開選品費 $15,000 + 安心套件 $7,000）</td>
+                  <td class="num" style="color:var(--primary); font-weight:800;">NT$ 22,000</td>
+                </tr>
+                <tr>
+                  <td>(-) 第三方公正鑑定費（YES / JAAA 單次）</td>
+                  <td class="num">NT$ 2,500</td>
+                </tr>
+                <tr>
+                  <td>(-) 合作保修廠五油三水大保養與美容</td>
+                  <td class="num">NT$ 3,200</td>
+                </tr>
+                <tr>
+                  <td>(-) 合約印製、監理站代辦與交車小物</td>
+                  <td class="num">NT$ 800</td>
+                </tr>
+                <tr>
+                  <td><strong>單筆變動成本合計</strong></td>
+                  <td class="num" style="color:var(--danger); font-weight:700;">NT$ 6,500</td>
+                </tr>
+                <tr class="total-row">
+                  <td>每筆貢獻毛利（毛利率 70.5%）</td>
+                  <td class="num">NT$ 15,500</td>
+                </tr>
+              </tbody>
+            </table>
+            <p style="font-size:0.84rem; color:var(--gray); margin-top:12px;">
+              <strong>定價心理策略：</strong>採「成本透明＋價格錨定」，對比傳統車行隱藏加價 3~5 萬，NextDrive 公開僅收 NT$ 22,000，讓顧客明確感知「現省 2 萬元以上」。
+            </p>
+          </div>
+        </div>
+
+        <!-- BEP 損益平衡公式亮點 -->
+        <div class="bep-highlight-box">
+          <div>
+            <h4 style="font-size:1.25rem; font-weight:800; margin-bottom:8px;">
+              <i class="fa-solid fa-scale-balanced" style="color:var(--accent);"></i> 損益平衡點（Break-Even Point）精算公式
+            </h4>
+            <p style="color:#cbd5e1; font-size:0.94rem; margin-bottom:14px;">
+              BEP 成交筆數 ＝ 初期固定成本 NT$ 42,000 ÷ 每筆貢獻毛利 NT$ 15,500 ＝ <strong>2.71 筆</strong>
+            </p>
+            <div style="background:rgba(255,255,255,0.08); padding:14px 16px; border-radius:8px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom:6px;">
+                <span>互動模擬：假設前 3 個月累計成交台數</span>
+                <strong id="bepSliderVal" style="color:var(--accent);">6 台</strong>
+              </div>
+              <input type="range" min="1" max="10" value="6" class="range-slider" id="bepVolumeSlider" oninput="simulateBep()">
+              <div id="bepSimOutput" style="font-size:0.88rem; color:#fde68a; margin-top:8px;">
+                累計服務營收 NT$ 132,000 ｜ 扣除固定與變動成本後淨利：<strong>+NT$ 51,000（已獲利）</strong>
+              </div>
+            </div>
+          </div>
+          <div class="bep-kpi">
+            <div style="font-size:0.9rem; color:#cbd5e1;">損益平衡門檻</div>
+            <div class="big">3 台</div>
+            <div style="font-size:0.85rem; color:#94a3b8;">第 2 個月底即可正式回本並產生正現金流</div>
+          </div>
+        </div>
+
+        <!-- 前 3 個月現金流預估表 -->
+        <div class="finance-card">
+          <h4><i class="fa-solid fa-chart-line"></i> 3. 前 3 個月營收與現金流預估表</h4>
+          <div style="overflow-x:auto;">
+            <table class="finance-table">
+              <thead>
+                <tr>
+                  <th>營運期間</th>
+                  <th class="num">目標成交數</th>
+                  <th class="num">服務總營收</th>
+                  <th class="num">變動成本</th>
+                  <th class="num">當月貢獻毛利</th>
+                  <th class="num">累計淨損益（扣除 $42,000 開辦費）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>第 1 個月（驗證期）</td>
+                  <td class="num">1 台</td>
+                  <td class="num">NT$ 22,000</td>
+                  <td class="num">NT$ 6,500</td>
+                  <td class="num">NT$ 15,500</td>
+                  <td class="num" style="color:var(--danger);">-NT$ 26,500</td>
+                </tr>
+                <tr>
+                  <td>第 2 個月（成長期）</td>
+                  <td class="num">2 台</td>
+                  <td class="num">NT$ 44,000</td>
+                  <td class="num">NT$ 13,000</td>
+                  <td class="num">NT$ 31,000</td>
+                  <td class="num" style="color:var(--success); font-weight:800;">+NT$ 4,500（跨過 BEP！）</td>
+                </tr>
+                <tr class="total-row">
+                  <td>第 3 個月（獲利期）</td>
+                  <td class="num">3 台</td>
+                  <td class="num">NT$ 66,000</td>
+                  <td class="num">NT$ 19,500</td>
+                  <td class="num">NT$ 46,500</td>
+                  <td class="num" style="color:var(--success);">+NT$ 51,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 期末步驟 3：資源供應鏈與風險應變備案 -->
+    <section id="final-step3" class="container">
+      <div class="section-header">
+        <span class="final-step-badge">期末步驟 3｜SOP 階段 4 執行與控制</span>
+        <span class="section-subtitle">Supply Chain &amp; Risk Plan B</span>
+        <h2 class="section-title">資源供應鏈盤點與上市風險控管備案</h2>
+      </div>
+
+      <div class="supply-grid">
+        <div class="supply-card">
+          <h4><i class="fa-solid fa-warehouse"></i> 車源與鑑定供應端</h4>
+          <p style="font-size:0.9rem; color:var(--gray);">
+            與中壢、平鎮 3 家盤商級認證車庫簽訂「在庫聯賣與 48 小時優先保留協議」，並串接 YES 認證／獨立技師，落實「先鑑定合格、再上架官網」零庫存機制。
+          </p>
+        </div>
+        <div class="supply-card">
+          <h4><i class="fa-solid fa-screwdriver-wrench"></i> 整備與保修合作端</h4>
+          <p style="font-size:0.9rem; color:var(--gray);">
+            合作萬能科大周邊甲級保修廠，提供標準化 32 項底盤頂高檢驗、交車五油三水大保養與未來 2 年車主零件 85 折優惠。
+          </p>
+        </div>
+        <div class="supply-card">
+          <h4><i class="fa-solid fa-building-columns"></i> 金流分期與過戶物流</h4>
+          <p style="font-size:0.9rem; color:var(--gray);">
+            串接銀行合法汽車分期（4.5% 起），買賣價金採「監理站現場銀貨兩訖／銀行撥款」；過戶規費實報實銷，保障雙方資金安全。
+          </p>
+        </div>
+      </div>
+
+      <div class="risk-table-wrap">
+        <table class="risk-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">風險類型</th>
+              <th style="width:32%;">上市後潛在營運狀況</th>
+              <th style="width:50%;">緊急應變備案（Plan B）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="risk-badge">風險一：搶車缺貨</span></td>
+              <td>熱門 20~30 萬代步車（如 Yaris、Fit）在客戶預約賞車前被合作車庫提前售出。</td>
+              <td>建立「每日在庫同步表」與<strong>每款車至少綁定 2 家備選車庫</strong>；若預約車款剛售出，立即啟動客製化代尋並免費贈送乙次第三方鑑定作為補償。</td>
+            </tr>
+            <tr>
+              <td><span class="risk-badge">風險二：車況客訴</span></td>
+              <td>交車後 7 天內出現電瓶、冷氣或異音等非預期耗材異常，引發消費者信任危機。</td>
+              <td>啟動<strong>「7 天異常無條件回廠免費檢修／重大未告知瑕疵原價退車」</strong>機制，創辦人於 24 小時內親自聯繫並陪同至合作廠處理，守住零負評口碑。</td>
+            </tr>
+            <tr>
+              <td><span class="risk-badge">風險三：法規疏漏</span></td>
+              <td>中古車買賣契約條款不符法規，或網頁標示遭質疑誇大廣告不實。</td>
+              <td>全面採用經濟部「中古汽車買賣定型化契約應記載及不得記載事項」範本，網頁明載「實車實價不含法定規費」，僅溝通可驗證之 32 項實測數據。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 期末步驟 4：12 週視覺化執行甘特圖 -->
+    <section id="final-step4" style="background: #f1f5f9; padding: 80px 0;">
+      <div class="container" style="padding: 0 20px;">
+        <div class="section-header">
+          <span class="final-step-badge">期末步驟 4｜12 週專案落地時程表</span>
+          <span class="section-subtitle">12-Week Execution Gantt Chart</span>
+          <h2 class="section-title">微型創業 12 週視覺化執行甘特圖</h2>
+        </div>
+
+        <div class="gantt-wrap">
+          <table class="gantt-table">
+            <thead>
+              <tr>
+                <th style="text-align:left;">執行階段與核心任務 / 查核點</th>
+                <th>W1</th><th>W2</th><th>W3</th>
+                <th>W4</th><th>W5</th><th>W6</th>
+                <th>W7</th><th>W8</th><th>W9</th>
+                <th>W10</th><th>W11</th><th>W12</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="task-col">
+                  <strong>階段一｜籌備打樣期（W1–W3）</strong><br>
+                  <span style="font-size:0.8rem; color:var(--gray);">簽約 3 家車庫與保修廠、採購檢測儀器、官網上線。<br>✅ 查核點：完成 4 台認證車實拍上架。</span>
+                </td>
+                <td colspan="3" class="gantt-bar-cell"><div class="gantt-fill g-p1">W1–W3 籌備建置</div></td>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <td class="task-col">
+                  <strong>階段二｜種子用戶預熱期（W4–W6）</strong><br>
+                  <span style="font-size:0.8rem; color:var(--gray);">招募 10 位校園/在地首購族免費看車體檢、拍 6 支底盤開箱短片。<br>✅ 查核點：回收 10 份問卷與 5 則推薦評價。</span>
+                </td>
+                <td></td><td></td><td></td>
+                <td colspan="3" class="gantt-bar-cell"><div class="gantt-fill g-p2">W4–W6 種子實測</div></td>
+                <td></td><td></td><td></td><td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <td class="task-col">
+                  <strong>階段三｜正式上市推廣期（W7–W9）</strong><br>
+                  <span style="font-size:0.8rem; color:var(--gray);">啟動 #透明底盤大公開 事件行銷、上線安心啟程禮盒、2 位 KOC 合作。<br>✅ 查核點：預約 15 組、累計成交 3 台達 BEP。</span>
+                </td>
+                <td></td><td></td><td></td><td></td><td></td><td></td>
+                <td colspan="3" class="gantt-bar-cell"><div class="gantt-fill g-p3">W7–W9 上市衝刺 (BEP)</div></td>
+                <td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <td class="task-col">
+                  <strong>階段四｜數據復盤迭代期（W10–W12）</strong><br>
+                  <span style="font-size:0.8rem; color:var(--gray);">分析到店成交率、擴充 30~45 萬休旅車選品線、上線車主轉介紹獎勵。<br>✅ 查核點：累計成交 6 台、滿意度 ≥ 4.8/5。</span>
+                </td>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                <td colspan="3" class="gantt-bar-cell"><div class="gantt-fill g-p4">W10–W12 復盤擴張</div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 期末步驟 5：公關事件行銷與促銷方案 -->
+    <section id="final-step5" class="container">
+      <div class="section-header">
+        <span class="final-step-badge">期末步驟 5｜CH07 公關事件 × CH08 促銷心理學</span>
+        <span class="section-subtitle">PR Event &amp; Value-Added Promotion</span>
+        <h2 class="section-title">零預算公關事件行銷與心理溢價促銷</h2>
+      </div>
+
+      <div class="pr-promo-grid">
+        <div class="pr-card">
+          <h4><i class="fa-solid fa-bullhorn" style="color:var(--accent);"></i> 1. 事件行銷：《#把車舉起來給你看》透明底盤挑戰</h4>
+          <ul class="pr-list">
+            <li><i class="fa-solid fa-bolt"></i> <strong>核心反差場景：</strong>打破傳統中古車行「只擦亮外觀、底盤永遠藏起來」的潛規則，在合作保修廠直接升起頂高機，讓小資女與大學生親手拍下乾爽無漏油的真實底盤。</li>
+            <li><i class="fa-solid fa-share-nodes"></i> <strong>社交貨幣傳播鏈：</strong>賞車拍 15 秒底盤實測 Reels / Threads 並標記 <code>@nextdrive_tw</code>，即免費贈送「冷氣健檢或車用雨刷精」，引發校園社群自發轉發。</li>
+            <li><i class="fa-solid fa-coins"></i> <strong>極致預算控制：</strong>總預算控制在 <strong>NT$ 1,500 以內</strong>（善用合作保修廠場地與低成本贈品），換取真實 UGC 影音曝光與官網預約導流。</li>
+          </ul>
+        </div>
+
+        <div class="pr-card promo">
+          <h4><i class="fa-solid fa-gift" style="color:var(--success);"></i> 2. 心理溢價促銷：《新鮮人第一台車・安心啟程禮盒》</h4>
+          <ul class="pr-list">
+            <li><i class="fa-solid fa-heart"></i> <strong>情感名目包裝：</strong>拒絕「跳樓現折 1 萬」的廉價流血感，改以「新鮮人安心啟程專案」包裝，守護透明專業的品牌定位。</li>
+            <li><i class="fa-solid fa-wand-magic-sparkles"></i> <strong>贈品溢價機制：</strong>服務費不降價（維持 NT$ 22,000），限時預約成交加贈「<strong>行車紀錄器安裝＋2 年養護手冊＋首次機油保養券</strong>」（合作採購成本僅 NT$ 1,800，但顧客感知價值超過 NT$ 6,500）。</li>
+            <li><i class="fa-solid fa-calculator"></i> <strong>促銷保本檢核：</strong>扣除贈品成本 NT$ 1,800 後，單筆淨貢獻毛利仍高達 <strong>NT$ 13,700（毛利率 62.3%）</strong>，確保賣越多賺越多、絕不虧本衝量。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 期末步驟 6：30/60/90 天量化 KPI 儀表板與軸轉機制 -->
+    <section id="final-step6" style="background: #f1f5f9; padding: 80px 0;">
+      <div class="container" style="padding: 0 20px;">
+        <div class="section-header">
+          <span class="final-step-badge">期末步驟 6｜SOP 階段 4 量化控制 × 軸轉決策</span>
+          <span class="section-subtitle">30 / 60 / 90 Days KPI &amp; Pivot</span>
+          <h2 class="section-title">30 / 60 / 90 天量化 KPI 儀表板與軸轉機制</h2>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-tag kpi-30">上線 30 天｜市場驗證期</span>
+            <div class="kpi-metric-row"><span>官網不重複訪客</span><strong>≥ 500 人</strong></div>
+            <div class="kpi-metric-row"><span>線上預約看車表單</span><strong>≥ 12 份</strong></div>
+            <div class="kpi-metric-row"><span>實際成交台數</span><strong>1 台</strong></div>
+            <div class="kpi-metric-row"><span>看車體驗滿意度</span><strong>≥ 4.7 / 5 分</strong></div>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-tag kpi-60">上線 60 天｜口碑成長期</span>
+            <div class="kpi-metric-row"><span>累計官網訪客</span><strong>≥ 1,200 人</strong></div>
+            <div class="kpi-metric-row"><span>#透明底盤開箱 UGC</span><strong>≥ 15 則分享</strong></div>
+            <div class="kpi-metric-row"><span>累計成交台數</span><strong>3 台（達成 BEP）</strong></div>
+            <div class="kpi-metric-row"><span>親友轉介紹佔比</span><strong>≥ 20%</strong></div>
+          </div>
+
+          <div class="kpi-card">
+            <span class="kpi-tag kpi-90">上線 90 天｜穩定獲利期</span>
+            <div class="kpi-metric-row"><span>累計成交台數</span><strong>≥ 6 台</strong></div>
+            <div class="kpi-metric-row"><span>累計服務淨利</span><strong>≥ NT$ 51,000</strong></div>
+            <div class="kpi-metric-row"><span>LINE 高黏著潛客名單</span><strong>≥ 80 位</strong></div>
+            <div class="kpi-metric-row"><span>到店賞車成交率</span><strong>≥ 35%</strong></div>
+          </div>
+        </div>
+
+        <div class="pivot-grid">
+          <div class="pivot-card">
+            <h4><i class="fa-solid fa-rotate"></i> 軸轉（Pivot）預警紅線一：流量高但預約低</h4>
+            <p style="font-size:0.9rem; color:#78350f;">
+              <strong>觸發條件：</strong>上線 30 天官網訪客達 500 人，但預約看車轉化率低於 <strong>2%</strong>。<br>
+              <strong>應變決策：</strong>立即檢討首頁價格呈現與信任證明，於「車況報告彈窗」補上實車底盤實拍影片與第三方認證編號查詢功能，降低首次預約心理門檻。
+            </p>
+          </div>
+
+          <div class="pivot-card">
+            <h4><i class="fa-solid fa-rotate"></i> 軸轉（Pivot）預警紅線二：有看車但未成交</h4>
+            <p style="font-size:0.9rem; color:#78350f;">
+              <strong>觸發條件：</strong>到店賞車達 10 組以上，但實際成交率低於 <strong>15%</strong>。<br>
+              <strong>應變決策：</strong>分析未成交主因（車齡過舊或貸款核貸困難），立即軸轉新增「30~45 萬五年內新古車」選品線，並強化多銀行低利分期比較方案。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 預約賞車 & 聯絡我們 -->
     <section id="contact" class="container">
       <div class="contact-wrapper">
@@ -1402,6 +2327,7 @@
           <li><a href="#cars" style="color:#94a3b8; text-decoration:none;">精選代步車</a></li>
           <li><a href="#calculator" style="color:#94a3b8; text-decoration:none;">貸款月付試算</a></li>
           <li><a href="#faq" style="color:#94a3b8; text-decoration:none;">常見問題解答</a></li>
+          <li><a href="#final-upgrade" style="color:var(--accent); text-decoration:none; font-weight:700;">🏆 期末實踐升級專區</a></li>
         </ul>
       </div>
 
@@ -1410,7 +2336,7 @@
         <p style="font-size:0.9rem; line-height:1.8;">
           萬能科技大學<br>
           創意發想與實踐（11501）<br>
-          期中微型創業專案展示<br>
+          期中＋期末完整微型創業企劃<br>
           學生團隊實作作品
         </p>
       </div>
@@ -1495,6 +2421,31 @@
       
       alert(`感謝您，${name}！我們已收到您的賞車預約意向：\n車款：${car}\n我們將於 2 小時內透過電話 (${phone}) 與您確認看車時間！`);
       e.target.reset();
+    }
+
+    // 6. 手機版導覽列切換
+    function toggleMobileNav() {
+      const nav = document.getElementById('navLinks');
+      if (nav) nav.classList.toggle('open');
+    }
+    document.querySelectorAll('#navLinks a').forEach(link => {
+      link.addEventListener('click', () => {
+        const nav = document.getElementById('navLinks');
+        if (nav) nav.classList.remove('open');
+      });
+    });
+
+    // 7. 期末步驟 2：損益平衡 (BEP) 互動試算
+    function simulateBep() {
+      const units = parseInt(document.getElementById('bepVolumeSlider').value, 10);
+      const revenue = units * 22000;
+      const netProfit = (units * 15500) - 42000;
+      document.getElementById('bepSliderVal').innerText = `${units} 台`;
+      const statusText = netProfit >= 0
+        ? `+NT$ ${netProfit.toLocaleString()}（已跨過損益平衡並獲利）`
+        : `-NT$ ${Math.abs(netProfit).toLocaleString()}（尚在回收開辦成本中）`;
+      document.getElementById('bepSimOutput').innerHTML =
+        `累計服務營收 NT$ ${revenue.toLocaleString()} ｜ 扣除固定與變動成本後淨利：<strong>${statusText}</strong>`;
     }
   </script>
 
